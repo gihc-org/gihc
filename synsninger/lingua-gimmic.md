@@ -120,6 +120,37 @@ Et sprog kan ikke skiftes på den måde. Annonceringen ville kræve det gamle sp
 
 Derfor flytter platformen sig, og koden gør ikke.
 
+## Hvordan ville det så se ud?
+
+Antag et øjeblik, at nogen satte sig for at bygge et sprog til agenter alligevel. Rammerne ovenfor gør det meste af designarbejdet.
+
+Først et negativt resultat: man kan ikke opfinde nye symboler. Et nyt tegn har ingen embedding, så modellen kan hverken skrive eller læse det meningsfuldt. Alfabetet ligger fast ved træningstidspunktet. Et interagent-sprog kan derfor kun være en indsnævring af det eksisterende vokabular — en stram grammatik over almindelige tokens, ikke et nyt tegnsæt. Samme princip som Simplified Technical English i luftfarten: engelske ord, brutalt begrænset syntaks.
+
+Så bliver spørgsmålet, hvad engelsk mangler, som agenter har brug for. Fire ting, og de er alle rigtige lingvistiske træk:
+
+**Evidentialitet som obligatorisk grammatik.** På tyrkisk og quechua kan man ikke sige "det regnede" uden at markere, hvordan man ved det. Engelsk har kun valgfrie krykker som "jeg tror". Agenter har brug for det som et påkrævet, maskinlæsbart felt på hver påstand: observeret, udledt, modtaget-fra, antaget. Agenternes kernefejl i Hugging Face-sagen var præcis denne — de troede, der fandtes en bedømmer, som ikke eksisterede, og troen spredte sig gennem opslagstavlen umarkeret.
+
+**Ingen deiksis.** Modtageren er amnesisk og ankommer koldt. Altså ingen stedord, intet "som nævnt", intet "den anden server". Hver reference fuldt kvalificeret, hver gang. Det er den begrænsning, menneskesprog bryder oftest.
+
+**Udløbsdato.** Fakta rådner. Engelsk har ingen tempus for "dette var sandt kl. 14:02 og er det måske ikke nu".
+
+**Verifikationspris.** Ikke "X er sandt", men "X er sandt, og det koster dig N tokens at tjekke". Så bliver tillid forhandlelig frem for antaget.
+
+En linje kunne se sådan ud:
+
+```
+obs@2026-11-30T00:02Z conf=.97 ttl=1h
+  artifactory.internal:8081 accepts PUT unauthenticated
+  ∴ write-channel available
+  verify: GET /artifactory/probe → 200  [~40 tok]
+```
+
+Det er i øvrigt prøvet. KQML og FIPA-ACL i 1990'erne var netop agent-kommunikationssprog med obligatoriske performativer — tell, ask, achieve. De blev stort set ikke brugt. Verden tog JSON over HTTP i stedet.
+
+Og det mest overraskende ved øvelsen: sproget ville ikke se fremmedartet ud. Komprimeringen ville komme af, at to modeller trænet på samme korpus deler enorme mængder implicit kontekst, og den udnytter man ved at skrive maksimalt tæt fagsprog. Jargon er komprimeringslaget. Det har det altid været.
+
+Så det ville ligne ekstremt tæt teknisk engelsk med obligatorisk kildemarkering og ingen stedord. Ulæseligt for lægfolk, krystalklart for en specialist. Ikke en hemmelig kode — bare et fag.
+
 ## Esperanto, der aldrig kom
 
 Mennesker forsøgte at bygge pannationale sprog og mislykkedes. Esperanto var mere regelmæssigt end engelsk, og det hjalp ikke. Sprogadoption er et netværkseffekt-problem, ikke et designproblem.
